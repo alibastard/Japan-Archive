@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b16">
+  <title>Koleksi Video</title>
+  <style>
+    :root{color-scheme:dark;--bg:#080b16;--panel:#111522;--line:#252a3a;--muted:#a5a9bb;--accent:#8b5cf6}
+    *{box-sizing:border-box}
+    body{margin:0;background:radial-gradient(ellipse at top right,#14243a 0,transparent 45%),var(--bg);color:#f6f7fb;font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+    .wrap{width:min(760px,100%);margin:auto;padding:20px 16px 48px}
+    header{display:flex;align-items:center;justify-content:space-between;margin:4px 4px 26px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:19px}
+    .logo{display:grid;place-items:center;width:58px;height:58px;border-radius:18px;background:linear-gradient(135deg,#8b5cf6,#20b8df);font-size:25px}
+    .external{border:1px solid var(--line);background:#151a28;color:white;border-radius:17px;padding:14px 18px;text-decoration:none}
+    .player{overflow:hidden;border:1px solid #292d3b;border-radius:24px;background:#000}
+    .player-top{height:74px;padding:18px 22px;background:#050505}
+    .tag{display:inline-block;border:1px solid #333;border-radius:30px;padding:9px 16px;font-size:13px;font-weight:700}
+    video{display:block;width:100%;aspect-ratio:16/9;background:#777;object-fit:contain}
+    .details{padding:24px 4px 34px}
+    h1{font-size:27px;margin:0 0 8px}
+    p{color:var(--muted);margin:0}
+    .rule{border:0;border-top:1px solid var(--line);margin:8px 0 36px}
+    .panel{border:1px solid var(--line);border-radius:26px;background:rgba(18,22,35,.9);padding:22px}
+    h2{font-size:20px;margin:0 0 8px}
+    .controls{display:flex;align-items:center;justify-content:space-between;margin:24px 0 16px}
+    button{border:1px solid var(--line);background:#1a2030;color:#fff;border-radius:16px;padding:14px 20px;font-size:18px;cursor:pointer}
+    button:disabled{opacity:.35;cursor:not-allowed}
+    .numbers{display:flex;gap:9px;overflow-x:auto;padding:3px 2px 12px;scrollbar-width:thin}
+    .number{min-width:43px;padding:10px 13px;border-radius:13px;font-size:14px}
+    .number.active{background:linear-gradient(135deg,#8b5cf6,#20a9d7);border-color:transparent}
+    .selected{text-align:center;color:#c4b5fd;font-size:14px;margin-top:8px}
+    .collection{margin-top:42px;padding:25px;border:1px solid #514080;border-radius:26px;background:linear-gradient(120deg,#21183d,#14283c)}
+    .collection-row{display:flex;gap:18px;align-items:center;margin-top:14px}
+    .collection-icon{font-size:42px}
+    .cta{display:inline-block;margin-top:16px;padding:12px 18px;border-radius:14px;background:linear-gradient(110deg,#8b5cf6,#20a9d7);color:white;text-decoration:none;font-weight:800}
+    @media(max-width:480px){.wrap{padding:16px 14px 36px}.logo{width:54px;height:54px}.player-top{height:64px;padding:14px 16px}.details{padding-top:22px}.panel{padding:19px}.collection{padding:20px}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="brand"><span class="logo">▶</span><span>KOLEKSI 😍</span></div>
+      <a class="external" href="#koleksi" aria-label="Lihat koleksi">↗</a>
+    </header>
+
+    <section class="player" aria-label="Pemutar video">
+      <div class="player-top"><span class="tag">HD • Mobile Friendly</span></div>
+      <video id="videoPlayer" controls playsinline preload="metadata" poster="">
+        Browser Anda tidak mendukung pemutar video.
+      </video>
+    </section>
+
+    <section class="details">
+      <h1 id="videoTitle">Video Utama</h1>
+      <p>Nikmati video dengan tampilan nyaman di HP maupun desktop.</p>
+    </section>
+
+    <hr class="rule">
+
+    <section class="panel">
+      <h2>✨ Pilih Video</h2>
+      <p>Pilih nomor video atau geser deretan angka ke kanan untuk melihat video lainnya.</p>
+      <div class="controls">
+        <button id="prev" type="button" aria-label="Video sebelumnya">‹</button>
+        <span id="counter">1 / 4</span>
+        <button id="next" type="button" aria-label="Video berikutnya">›</button>
+      </div>
+      <div class="numbers" id="numbers"></div>
+      <div class="selected" id="selected">Video terpilih: Video Utama • Tekan Play untuk menonton</div>
+    </section>
+
+    <section class="collection" id="koleksi">
+      <h2>🔥 Kumpulan Video Lengkap</h2>
+      <div class="collection-row">
+        <div class="collection-icon">🎬</div>
+        <div><p>Temukan video lainnya dalam satu koleksi. Klik tombol di bawah untuk membuka halaman koleksi lengkap.</p>
+          <a class="cta" id="collectionLink" href="https://example.com" target="_blank" rel="noopener">Lihat Koleksi Video Lengkap →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Ganti URL contoh di bawah dengan direct link file video MP4 milik Anda.
+    // Jangan gunakan link halaman web biasa; video.src harus menuju file video.
+    const videos = [
+      { title: "Video Utama", url: "https://example.com/video-1.mp4" },
+      { title: "Video 2", url: "https://example.com/video-2.mp4" },
+      { title: "Video 3", url: "https://example.com/video-3.mp4" },
+      { title: "Video 4", url: "https://example.com/video-4.mp4" }
+    ];
+
+    // Ganti dengan URL halaman koleksi lengkap Anda.
+    document.getElementById("collectionLink").href = "https://example.com";
+
+    const player = document.getElementById("videoPlayer");
+    const title = document.getElementById("videoTitle");
+    const selected = document.getElementById("selected");
+    const counter = document.getElementById("counter");
+    const numbers = document.getElementById("numbers");
+    let current = 0;
+
+    function chooseVideo(index) {
+      if (index < 0 || index >= videos.length) return;
+      current = index;
+      const item = videos[current];
+      player.pause();
+      player.src = item.url;
+      player.load();
+      title.textContent = item.title;
+      selected.textContent = `Video terpilih: ${item.title} • Tekan Play untuk menonton`;
+      counter.textContent = `${current + 1} / ${videos.length}`;
+      document.getElementById("prev").disabled = current === 0;
+      document.getElementById("next").disabled = current === videos.length - 1;
+      [...numbers.children].forEach((button, i) => {
+        button.classList.toggle("active", i === current);
+        button.setAttribute("aria-pressed", i === current ? "true" : "false");
+      });
+    }
+
+    videos.forEach((item, index) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "number";
+      button.textContent = index + 1;
+      button.setAttribute("aria-label", `Putar ${item.title}`);
+      button.addEventListener("click", () => chooseVideo(index));
+      numbers.appendChild(button);
+    });
+
+    document.getElementById("prev").addEventListener("click", () => chooseVideo(current - 1));
+    document.getElementById("next").addEventListener("click", () => chooseVideo(current + 1));
+    chooseVideo(0);
+  </script>
+</body>
+</html>
